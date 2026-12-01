@@ -25,7 +25,10 @@ Edit the relevant section in `index.html`. Add papers as list items in `paper-li
 The thesis paragraph links to Faustin Adiceam’s personal website:
 https://sites.google.com/site/fadiceammaths/.
 
-The CV link points to the existing `docs/regis-aolo-cv.pdf`; replace that PDF when updating the CV. The displayed email address keeps the existing `[dot]` and `[at]` notation.
+The CV section links to `docs/regis-aolo-cv.pdf` (short, one page) and `docs/regis-aolo-cv-extended.pdf` (extended, two pages). Both are in French and use black type on white A4 pages. The original CV URL remains valid. Update the displayed revision date and the download query suffix when replacing the PDFs.
+
+
+The displayed email address keeps the existing `[dot]` and `[at]` notation.
 
 The portrait frame is controlled by `.portrait` and `.portrait img` in `styles.css`. Its crop scales proportionally on phones, tablets, and larger screens. To replace the photograph, update the image and adjust those rules as needed.
 
