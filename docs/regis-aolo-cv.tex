@@ -1,63 +1,61 @@
-% Compile with pdfLaTeX. Replace the accompanying PDF after making changes.
+% Standalone LaTeX source. Compile twice with pdfLaTeX.
 \documentclass[10pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
-\usepackage[margin=22mm]{geometry}
+\usepackage[provide=*,french]{babel}
 \usepackage{lmodern}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{titlesec}
-\usepackage{hyperref}
-\definecolor{ink}{HTML}{203E4A}
-\definecolor{muted}{HTML}{637074}
-\definecolor{accent}{HTML}{356757}
-\hypersetup{colorlinks=true,urlcolor=ink,pdftitle={Régis Aolo -- Curriculum vitae},pdfauthor={Régis Aolo}}
-\pagestyle{empty}
+\usepackage[margin=17mm,top=15mm,bottom=17mm]{geometry}
+\usepackage{amsmath,amssymb,tabularx,array,enumitem,titlesec,fancyhdr,lastpage,hyperref}
+\hypersetup{hidelinks,pdftitle={Sèwanou Emmanuel Régis AOLO - CV court},pdfauthor={Sèwanou Emmanuel Régis AOLO},pdfsubject={Academic curriculum vitae - Décembre 2026}} 
 \setlength{\parindent}{0pt}
-\setlength{\parskip}{5pt}
-\titleformat{\section}{\large\color{ink}}{}{0pt}{}[\vspace{-4pt}\titlerule]
-\titlespacing*{\section}{0pt}{15pt}{8pt}
-\setlist[itemize]{leftmargin=14pt,itemsep=3pt,topsep=3pt}
+\setlength{\parskip}{2pt}
+\setlength{\tabcolsep}{0pt}
+\setlength{\emergencystretch}{1em}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[\vspace{-4pt}\titlerule]
+\titlespacing*{\section}{0pt}{8pt}{5pt}
+\setlist[itemize]{leftmargin=13pt,itemsep=1pt,topsep=3pt,parsep=0pt}
+\newcommand{\entry}[3]{\par\noindent\begin{tabularx}{\textwidth}{@{}X>{\raggedleft\arraybackslash}p{29mm}@{}}\textbf{#1}&#2\end{tabularx}\vspace{-2pt}\par #3\par\vspace{2pt}}
+\newcommand{\talk}[3]{\noindent\textbf{#1.} \emph{#2}. #3\par\vspace{2pt}}
+\pagestyle{fancy}\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}\renewcommand{\footrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize Régis AOLO -- CV court}
+\fancyfoot[R]{\footnotesize Décembre 2026}
 \begin{document}
-{\Huge\color{ink} Régis Aolo}\hfill {\small\color{muted} Curriculum vitae}
-
-{\large PhD candidate in Mathematics}
-
-Laboratoire d'Analyse et de Mathématiques Appliquées (LAMA)\\
-Université Paris-Est Créteil, France
+\begin{center}
+{\fontsize{23}{27}\selectfont\bfseries Sèwanou Emmanuel Régis AOLO}\\[4pt]
+Doctorant en mathématiques -- ATER à l'Université Paris-Est Créteil\\[2pt]
+Laboratoire d'Analyse et de Mathématiques Appliquées (LAMA), France\\[2pt]
 
 \href{mailto:sewanou.aolo@u-pec.fr}{sewanou.aolo@u-pec.fr}\quad\textbar\quad
 \href{https://regisaolo.github.io/}{regisaolo.github.io}
+\end{center}
+\vspace{-5pt}
 
-\section{Doctoral research}
-\textbf{PhD in Mathematics, in progress} --- Université Paris-Est Créteil.\\
-Supervisor: Prof. Faustin Adiceam.\\
-Research group: Analyse harmonique, multifractale et diophantienne, LAMA.
+\section{Recherche}
+Approximation diophantienne métrique, actions de groupes sur les tores, géométrie des nombres, mesure et dimension de Hausdorff. Direction de thèse : \href{https://sites.google.com/site/fadiceammaths/}{Faustin Adiceam}.
 
-\section{Research interests}
-Metric Diophantine approximation; group actions and dynamics on tori; geometry of numbers; lattice point counting; Hausdorff measure and dimension.
+\section{Formation}
+\entry{Doctorat en mathématiques, Université Paris-Est Créteil}{Depuis oct. 2023}{LAMA. Approximation diophantienne pour les actions de matrices entières sur les tores.}
+\entry{Master 2 Analyse et Applications, Université Gustave Eiffel}{2022--2023}{}
+\entry{Master Mathématiques fondamentales et applications, IMSP, Bénin}{2020--2022}{}
+\entry{Licence Mathématiques et Informatique, IMSP, Bénin}{2017--2020}{}
 
-\section{Manuscript}
-F. Adiceam and R. Aolo, \emph{Exact generic exponents of approximation for the action of the integral special linear group on the torus}. Manuscript.
+\section{Prépublication}
+\textbf{Exact Generic Exponents of Approximation for the Action of the Integral Special Linear Group on the Torus}, avec Faustin Adiceam, 2026. Soumis. \href{https://arxiv.org/abs/2610.36397}{arXiv:2610.36397}.
 
-\section{Teaching}
-\textbf{Undergraduate mathematics tutorials, UPEC} \hfill 2026--2027\\
-Second-year science students (physics, chemistry, and biology). Topics include:
-\begin{itemize}
-  \item Espaces vectoriels et algèbre linéaire.
-  \item Séries et intégrales.
-  \item Outils mathématiques pour les sciences.
-\end{itemize}
+\section{Enseignement}
+\entry{Attaché temporaire d'enseignement et de recherche, UPEC}{Poste actuel}{TD de L2 : espaces vectoriels et algèbre linéaire ; séries et intégrales ; outils mathématiques pour les sciences.}
+\entry{Doctorant allocataire moniteur, UPEC}{2024--avr. 2026}{TD de Calculus 2 (L1 SPI) et d'espaces vectoriels (L2 Physique).}
+\entry{Chargé de travaux dirigés, IMSP et FAST--UAC, Bénin}{2021--2022}{Algèbre linéaire et analyse, première et deuxième années.}
 
-\section{Selected talks}
-\textbf{18 May 2026} --- \emph{Approximation diophantienne et transformations matricielles du tore}. LAMA Doctoral Seminar, Université Gustave Eiffel.
+\section{Exposés sélectionnés}
+\talk{3 décembre 2026 (à venir)}{Exact Generic Exponents of Approximation for the Action of the Integral Special Linear Group on the Torus}{Online Seminar in Diophantine Approximation and Related Topics.}
+\talk{18 mai 2026}{Approximation diophantienne et transformations matricielles du tore}{Séminaire des doctorants du LAMA, Université Gustave Eiffel.}
+\talk{18 décembre 2025}{Approximation diophantienne et orbite du tore sous l'action de suites ou de groupes de matrices}{Séminaire des doctorants du LAGA, Université Sorbonne Paris Nord.}
 
-\textbf{6 March 2025} --- \emph{Orbit distribution of the plane under the action of the special linear group}. LAMA Doctoral Seminar, Université Paris-Est Créteil.
+\section{Distinctions et compétences}
+\textbf{Distinctions :} bourse du Labex Bézout (2022--2023) ; bourse de la Fondation Vallet (2015--2020) ; médaille d'or au Championnat national de mathématiques et de sciences physiques, Bénin (2015).\\
+\textbf{Informatique :} Python (NumPy, SciPy, Matplotlib), C/C++ (notions), \LaTeX, HTML/CSS.\\
+\textbf{Langues :} français (langue maternelle), anglais (courant).
 
-\section{Contact}
-LAMA, Office P3 427, Université Paris-Est Créteil\\
-61 avenue du Général de Gaulle, 94010 Créteil, France.
-
-\vfill
-{\small\color{muted} Updated October 2026}
 \end{document}

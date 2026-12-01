@@ -6,9 +6,10 @@ This is a plain, responsive website with a white background, black text, blue li
 
 ## Files
 
-- `index.html`: biography, thesis, papers, talks, teaching, CV link, and contact details.
+- `index.html`: English website, with English CV downloads.
+- `fr.html`: French website, with French CV downloads. Both pages have a language switch in the header.
 - `styles.css`: typography, layout, responsive sizes, print layout, and the portrait crop.
-- `script.js`: the current copyright year. All content and navigation work without it.
+- `script.js`: the current copyright year and section-preserving language navigation. Both language versions also work without JavaScript.
 - `assets/regis-aolo.webp`: the supplied original photograph, displayed through a rectangular CSS crop. The crop includes the full head and collar, excluding the timestamp below. No retouching is applied.
 - `assets/favicon.svg`: browser tab icon.
 - `docs/`: existing CV and bibliography files.
@@ -25,7 +26,17 @@ Edit the relevant section in `index.html`. Add papers as list items in `paper-li
 The thesis paragraph links to Faustin Adiceam’s personal website:
 https://sites.google.com/site/fadiceammaths/.
 
-The CV section links to `docs/regis-aolo-cv.pdf` (short, one page) and `docs/regis-aolo-cv-extended.pdf` (extended, two pages). Both are in French and use black type on white A4 pages. The original CV URL remains valid. Update the displayed revision date and the download query suffix when replacing the PDFs.
+The English CV section links to `docs/regis-aolo-cv-en.pdf` (short, one page) and `docs/regis-aolo-cv-en-extended.pdf` (extended, two pages). The French CV section uses the corresponding `-fr` files. Each PDF is compiled from the standalone `.tex` file with the same stem, linked next to it on the website. All CVs use black type on white A4 pages. The historical `docs/regis-aolo-cv.pdf`, `docs/regis-aolo-cv-extended.pdf`, and `docs/regis-aolo-cv.tex` remain French aliases.
+
+Compile an individual CV twice with pdfLaTeX, for example:
+
+```sh
+cd docs
+pdflatex -interaction=nonstopmode -halt-on-error regis-aolo-cv-en.tex
+pdflatex -interaction=nonstopmode -halt-on-error regis-aolo-cv-en.tex
+```
+
+A standard TeX Live or MiKTeX installation supplies the required packages. Update the displayed revision date and PDF query suffix when replacing the CVs. When editing website content, update both `index.html` and `fr.html`, keeping section IDs aligned so that the language switch can preserve the current section.
 
 
 The displayed email address keeps the existing `[dot]` and `[at]` notation.
@@ -37,3 +48,4 @@ When changing content, update the footer date and `sitemap.xml`. The query suffi
 ## Publishing
 
 Commit changes to the branch used by GitHub Pages (currently `main`). GitHub Pages publishes the files from the repository root. Keep existing domain and ownership verification settings in place.
+
