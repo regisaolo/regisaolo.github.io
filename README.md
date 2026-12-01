@@ -26,17 +26,9 @@ Edit the relevant section in `index.html`. Add papers as list items in `paper-li
 The thesis paragraph links to Faustin Adiceam’s personal website:
 https://sites.google.com/site/fadiceammaths/.
 
-The English CV section links to `docs/regis-aolo-cv-en.pdf` (short, one page) and `docs/regis-aolo-cv-en-extended.pdf` (extended, two pages). The French CV section uses the corresponding `-fr` files. Each PDF is compiled from the standalone `.tex` file with the same stem, linked next to it on the website. All CVs use black type on white A4 pages. The historical `docs/regis-aolo-cv.pdf`, `docs/regis-aolo-cv-extended.pdf`, and `docs/regis-aolo-cv.tex` remain French aliases.
+The English CV section links to `docs/regis-aolo-cv-en.pdf` (short, one page) and `docs/regis-aolo-cv-en-extended.pdf` (extended, two pages). The French CV section uses the corresponding `-fr` files. All CVs use black type on white A4 pages. The historical `docs/regis-aolo-cv.pdf` and `docs/regis-aolo-cv-extended.pdf` remain French PDF aliases.
 
-Compile an individual CV twice with pdfLaTeX, for example:
-
-```sh
-cd docs
-pdflatex -interaction=nonstopmode -halt-on-error regis-aolo-cv-en.tex
-pdflatex -interaction=nonstopmode -halt-on-error regis-aolo-cv-en.tex
-```
-
-A standard TeX Live or MiKTeX installation supplies the required packages. Update the displayed revision date and PDF query suffix when replacing the CVs. When editing website content, update both `index.html` and `fr.html`, keeping section IDs aligned so that the language switch can preserve the current section.
+To update a CV, compile its LaTeX source separately and replace the relevant published PDF. The published repository contains the PDF versions only. Update the displayed revision date and PDF query suffix when replacing the CVs. When editing website content, update both `index.html` and `fr.html`, keeping section IDs aligned so that the language switch can preserve the current section.
 
 
 The displayed email address keeps the existing `[dot]` and `[at]` notation.
