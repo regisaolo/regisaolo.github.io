@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18283b">
+  <title>Le Point Fixe — Les mathématiques en mouvement</title>
+  <meta name="description" content="Un cercle qui joue de la musique, un dé qui dessine une fractale et des tables de multiplication qui tracent des courbes. Trois expériences mathématiques interactives en français.">
+  <link rel="canonical" href="https://regisaolo.github.io/le-point-fixe/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Le Point Fixe — Les mathématiques en mouvement">
+  <meta property="og:description" content="Peut-on entendre un théorème ? Jouez avec les figures, les nombres et les sons.">
+  <meta property="og:url" content="https://regisaolo.github.io/le-point-fixe/">
+  <meta property="og:image" content="https://regisaolo.github.io/le-point-fixe/assets/apercu.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:image:alt" content="Le Point Fixe. Trois carrés blancs se resserrent autour d’un point doré sur fond bleu encre.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/icone.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/SpaceGrotesk-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="figures.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body id="accueil">
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 3.9Q6 2.4 7.4 3.2L20 11.2Q21.2 12 20 12.8L7.4 20.8Q6 21.6 6 20.1Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8.2 5v14m7.6-14v14" stroke-width="3.6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="open" viewBox="0 0 24 24"><path d="m5 19 14-14M5.5 5H19v13.5"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14m0-14L5 19"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 5v6h6M3.3 11a8.6 8.6 0 1 1 1.4 6"/></symbol>
+    <symbol id="dice" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="2.9" d="M8 8h.001M16 8h.001M8 16h.001M16 16h.001M12 12h.001"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-13v8m4-6v4"/></symbol>
+  </svg>
+  <a class="skip" href="#experiences">Aller aux expériences</a>
+  <header class="wrap header">
+    <a class="brand" href="#accueil"><img src="assets/le-point-fixe.svg" width="704" height="90" alt="Le Point Fixe"></a>
+    <nav aria-label="Navigation principale">
+      <a href="#experiences">Expériences</a>
+      <a href="#projet">Le projet</a>
+      <a class="watch" href="#generique" data-modal><svg class="icon" aria-hidden="true"><use href="#play"/></svg>Le générique</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="titre">
+      <div class="intro">
+        <h1 id="titre">Les mathématiques<br><em>en mouvement.</em></h1>
+        <p>Écoutez un théorème, dessinez une fractale avec un dé et faites danser les tables de multiplication.</p>
+        <a href="#experiences" class="button explore">Explorer les expériences <svg class="icon down" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <figure class="hero-figure">
+        <svg id="spiral" viewBox="-260 -260 520 520" role="img" aria-labelledby="fig-title">
+          <title id="fig-title">Des carrés de plus en plus petits s’enroulent autour d’un point fixe doré.</title>
+          <g class="guide" fill="none">
+            <circle r="234" stroke-dasharray="1 6.35"/>
+            <path d="M-242 0h16m452 0h16M0-242v16m0 452v16"/>
+          </g>
+          <g id="turn" fill="none"></g>
+          <circle r="10.5" fill="#e4c892"/>
+        </svg>
+        <button type="button" class="round rotation" aria-label="Suspendre la rotation" title="Suspendre la rotation">
+          <svg class="icon" aria-hidden="true"><use href="#pause"/></svg>
+        </button>
+      </figure>
+    </section>
+    <section class="wrap lab" id="experiences" aria-labelledby="lab-heading">
+      <div class="heading">
+        <h2 id="lab-heading">Les expériences</h2>
+        <button class="random" type="button"><svg aria-hidden="true" class="icon"><use href="#dice"/></svg>Au hasard</button>
+      </div>
+      <noscript>Activez JavaScript pour manipuler les figures. Le <a href="assets/generique.mp4">générique</a> reste accessible sans JavaScript.</noscript>
+      <div class="gallery">
+        <a class="story" href="#cercle-musical" data-modal>
+          <div class="art"><canvas width="840" height="494" aria-hidden="true" id="cover-circle"></canvas><span>01</span></div>
+          <div class="blurb"><h3>Le cercle musical</h3><svg class="icon" aria-hidden="true"><use href="#open"/></svg>
+          <p>Pourquoi ce disque ne joue-t-il jamais plus de trois notes&#8239;?</p></div>
+        </a>
+        <a class="story" href="#jeu-du-chaos" data-modal>
+          <div class="art"><canvas width="840" height="494" aria-hidden="true" id="cover-chaos"></canvas><span>02</span></div>
+          <div class="blurb"><h3>Le jeu du chaos</h3><svg class="icon" aria-hidden="true"><use href="#open"/></svg>
+          <p>Comment un simple dé peut-il dessiner une fractale&#8239;?</p></div>
+        </a>
+        <a class="story" href="#tables" data-modal>
+          <div class="art"><canvas width="840" height="494" aria-hidden="true" id="cover-times"></canvas><span>03</span></div>
+          <div class="blurb"><h3>Les tables en cercle</h3><svg class="icon" aria-hidden="true"><use href="#open"/></svg>
+          <p>Quelle courbe se cache dans la table de deux&#8239;?</p></div>
+        </a>
+      </div>
+    </section>
+    <section class="wrap about" id="projet" aria-labelledby="about-heading">
+      <div>
+        <div class="eyebrow">Le projet</div>
+        <h2 id="about-heading">Pourquoi<br>Le Point Fixe&#8239;?</h2>
+      </div>
+      <div class="about-copy">
+        <p>Le Point Fixe est un projet de mathématiques récréatives en français. On part d’une question, on tente une réponse, puis on joue avec la figure pour voir si l’idée tient.</p>
+        <p>Regardez notre logo. À chaque étape, le carré tourne et son côté est multiplié par 0,65. Un seul point reste à sa place, le point doré au centre. C’est le point fixe de cette transformation.</p>
+        <a href="#generique" class="text-link" data-modal><svg class="icon" aria-hidden="true"><use href="#play"/></svg> Voir et écouter le générique</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <a class="brand" href="#accueil"><img width="704" height="90" src="assets/le-point-fixe.svg" alt="Le Point Fixe"></a>
+    <a class="up" href="#accueil">Haut de page <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog id="viewer" aria-labelledby="viewer-title">
+    <div class="dialog-top">
+      <span class="eyebrow" id="viewer-index"></span>
+      <button class="round close" aria-label="Fermer" type="button" autofocus><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    </div>
+    <div class="view"></div>
+  </dialog>
+  <template id="video-template">
+    <h2 class="sr" id="viewer-title">Le générique de la chaîne</h2>
+    <video poster="assets/apercu.png" src="assets/generique.mp4" controls playsinline preload="none" width="1280" height="720" aria-label="Le Point Fixe. Trois carrés tournent autour du point doré au son de trois notes."></video>
+    <div class="film-note">
+      <p>À chaque nouveau carré, le côté est multiplié par 0,65 et la fréquence de la note est divisée par 0,65. On entend ainsi 338, 520 puis 800 Hz.</p>
+      <button class="text-link replay"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg>Rejouer</button>
+    </div>
+  </template>
+  <template id="lab-template">
+    <div class="workshop">
+      <div class="panel">
+        <h2 id="viewer-title"></h2>
+        <p class="question"></p>
+        <div class="controls"></div>
+      </div>
+      <div class="viz">
+        <canvas aria-describedby="state" role="img" width="980" height="910"></canvas>
+        <p id="state"></p>
+      </div>
+    </div>
+    <details>
+      <summary>Que se passe-t-il&#8239;?</summary>
+      <div class="explanation"></div>
+    </details>
+  </template>
+</body>
+</html>
